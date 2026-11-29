@@ -229,7 +229,7 @@ const S=[
  ["Programming","Languages",[["sql","SQL"],["python","Python"],["dax","DAX"]]],
  ["Data Analytic","Tools",[["excel","Microsoft Excel"],["postgresql","PostgreSQL"],["mongodb","MongoDB"],["jupyter","Jupyter"],["apachespark","Apache Spark"]]],
  ["Data Visualization","Tools",[["powerbi","Power BI"],["tableau","Tableau"],["streamlit","Streamlit"],["salesforce","Salesforce"]]],
- ["Data Analytic","Methods",null,["Data cleaning &amp; validation","Data modelling (star schema)","KPI design &amp; performance reporting","Statistical analysis","Segmentation &amp; clustering","Predictive modelling","A/B and causal analysis"]]
+ ["Data Analytic","Methods",null,["Data cleaning &amp; validation","Data modelling (star schema)","KPI design &amp; performance reporting","Statistical analysis","Segmentation &amp; clustering","Machine learning &amp; predictive modelling","A/B and causal analysis"]]
 ];
 document.getElementById('skills-host').innerHTML=S.map(([a,b,tools,list])=>`<div class="col"><h3><span>${a}</span>${b}</h3>${
   tools?tools.map(([k,n])=>`<div class="tool"><i>${k==='dax'?'<em>fx</em>':svg(k)}</i>${esc(n)}</div>`).join(''):`<ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul>`
@@ -274,7 +274,11 @@ const SI={
  "Training & user adoption":'<path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/>',
  "Cross-functional teamwork":'<circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="15" r="2.5"/><path d="M8.5 10l2 3M15.5 10l-2 3"/>',
  "Attention to detail":'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
- "Data storytelling":'<path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/>'
+ "Data storytelling":'<path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/>',
+ "Problem solving":'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>',
+ "Critical thinking":'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.5"/>',
+ "Client relationship management":'<path d="M3 12l4-4 4 3 3-3 7 5"/><path d="M7 14l3 3c.6.6 1.4.6 2 0l1-1 1 1c.6.6 1.4.6 2 0l3-3"/>',
+ "Adaptability":'<path d="M4 12a8 8 0 0114-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 01-14 5.3L4 15"/><path d="M4 20v-5h5"/>'
 };
 document.getElementById('soft-host').innerHTML=Object.entries(SI).map(([n,d])=>`<li><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${esc(n)}</li>`).join('');
 }
