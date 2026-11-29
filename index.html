@@ -44,7 +44,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--teal2);outline-offs
 
 .hero{text-align:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
 .photo{width:clamp(230px,26vw,300px);aspect-ratio:1;border-radius:50%;background:var(--sage);margin:0 auto 30px;overflow:hidden;position:relative;border:8px solid var(--card);box-shadow:0 24px 50px -28px rgba(19,78,74,.45)}
-.photo img{position:absolute;left:50%;top:5%;width:104%;transform:translateX(-50%)}
+.photo img{position:absolute;left:50%;top:4%;width:102%;transform:translateX(-50%)}
 .hero h1{font-size:clamp(42px,6vw,68px);font-weight:800;letter-spacing:-.02em}
 .hero .role{font-size:clamp(19px,2vw,23px);font-weight:600;color:var(--teal2);margin:12px 0 6px}
 .hero .focus{color:var(--soft);margin:0 0 30px}
@@ -237,7 +237,7 @@ const S=[
  ["Programming","Languages",[["sql","SQL"],["python","Python"],["dax","DAX"]]],
  ["Data Analytic","Tools",[["excel","Microsoft Excel"],["postgresql","PostgreSQL"],["mongodb","MongoDB"],["jupyter","Jupyter"],["apachespark","Apache Spark"]]],
  ["Data Visualization","Tools",[["powerbi","Power BI"],["tableau","Tableau"],["streamlit","Streamlit"],["salesforce","Salesforce"]]],
- ["Data Analytic","Methods",null,["Data cleaning &amp; validation","Data modelling (star schema)","KPI design &amp; performance reporting","Statistical analysis","Segmentation &amp; clustering","Machine learning &amp; predictive modelling","A/B and causal analysis"]]
+ ["Data Analytic","Methods",null,["Data cleaning &amp; validation","Data modelling","KPI design &amp; performance reporting","Statistical analysis","Segmentation &amp; clustering","Machine learning &amp; predictive modelling","A/B and causal analysis"]]
 ];
 document.getElementById('skills-host').innerHTML=S.map(([a,b,tools,list])=>`<div class="col"><h3><span>${a}</span>${b}</h3>${
   tools?tools.map(([k,n])=>`<div class="tool"><i>${k==='dax'?'<em>fx</em>':svg(k)}</i>${esc(n)}</div>`).join(''):`<ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul>`
