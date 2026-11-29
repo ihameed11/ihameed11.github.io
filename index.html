@@ -43,8 +43,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--teal2);outline-offs
 .lab b{color:var(--teal2)}
 
 .hero{text-align:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
-.photo{width:clamp(200px,24vw,270px);aspect-ratio:1;border-radius:50%;background:var(--sage);margin:34px auto 30px;overflow:hidden;position:relative;border:8px solid var(--card);box-shadow:0 24px 50px -28px rgba(19,78,74,.45)}
-.photo img{position:absolute;left:50%;bottom:0;width:80%;transform:translateX(-50%)}
+.photo{--w:clamp(230px,26vw,300px);--b:8px;width:var(--w);height:calc(var(--w)*1.24);margin:0 auto 30px;position:relative}
+.photo .disc{position:absolute;left:0;right:0;bottom:0;height:var(--w);border-radius:50%;background:var(--sage);border:var(--b) solid var(--card);box-shadow:0 24px 50px -28px rgba(19,78,74,.45)}
+.photo .clip{position:absolute;top:0;left:var(--b);right:var(--b);bottom:var(--b);overflow:hidden;border-bottom-left-radius:calc(var(--w)/2 - var(--b));border-bottom-right-radius:calc(var(--w)/2 - var(--b))}
+.photo img{position:absolute;left:50%;bottom:0;width:100%;transform:translateX(-50%)}
 .hero h1{font-size:clamp(42px,6vw,68px);font-weight:800;letter-spacing:-.02em}
 .hero .role{font-size:clamp(19px,2vw,23px);font-weight:600;color:var(--teal2);margin:12px 0 6px}
 .hero .focus{color:var(--soft);margin:0 0 30px}
@@ -141,8 +143,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <header class="band hero" id="home">
   <div class="wrap">
-    <span class="lab"><b>DATA ANALYST</b> PORTFOLIO</span>
-    <div class="photo"><img src="img/me-cut.png" alt="Ibrahim Hameed"></div>
+    <div class="photo"><div class="disc"></div><div class="clip"><img src="img/me-cut.png" alt="Ibrahim Hameed"></div></div>
     <h1>Ibrahim Hameed</h1>
     <p class="role">Data &amp; Business Analyst</p>
     <p class="focus">Business intelligence · Performance reporting · Analytics · Dublin, Ireland</p>
