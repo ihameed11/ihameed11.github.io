@@ -91,6 +91,7 @@ nav .links a.cta{color:var(--bg);background:var(--ink);padding:9px 16px;border-r
 .frame{display:block;width:100%;border:1px solid var(--line);border-radius:14px;padding:0;background:#fff;cursor:zoom-in;overflow:hidden}
 .frame img{display:block;width:100%;height:auto}
 .tall .main{max-width:980px;margin:0 auto}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.pair figure{margin:0}.pair .frame img{aspect-ratio:4/5;object-fit:cover;object-position:top}.pair figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 .thumbs .frame{border-radius:10px}
 .hint{font-size:13px;color:var(--soft);margin-top:8px}
@@ -219,6 +220,27 @@ dialog button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-r
   </div>
 </section>
 
+<section class="band case" id="fmcg">
+  <div class="wrap">
+    <div class="brief">
+      <div>
+        <span class="tag">Excel · PivotTables · Tableau · Personal project</span>
+        <h2 class="sec">FMCG Sales &amp; Promotion Analysis: what drives grocery sales</h2>
+      </div>
+      <div>
+        <p>A retail analysis built for FMCG field roles. Using dunnhumby's "Breakfast at the Frat" data (524,950 weekly store-product records, 77 US stores in 4 states, 58 products across 4 categories, Jan 2009 to Jan 2012), I looked at which promotions lift sales, which brands lead each category, and which stores perform best. I built the analysis in Excel with PivotTables and an interactive dashboard, then rebuilt it as a published Tableau Public dashboard.</p>
+        <ol class="pipe">
+          <li><b>Prepare</b><span>Excel tables with XLOOKUP joins to product and store data; removed 2 duplicate store records and flagged 25 invalid rows (blank or zero price, units or spend).</span></li>
+          <li><b>Analyse</b><span>PivotTables on one shared cache for weekly trend, promotion type, manufacturer and store segment.</span></li>
+          <li><b>Excel dashboard</b><span>5 KPI cards, 6 PivotCharts including the top 10 stores, and Category and Year slicers.</span></li>
+          <li><b>Tableau dashboard</b><span>The same story with KPI cards, promotion heatmap, weekly trend, brand ranking, store heatmap, top 10 stores, and Category and Year filters.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div id="fmcg-host" style="margin-top:clamp(32px,5vw,64px)"></div>
+  </div>
+</section>
+
 <section class="band case" id="more">
   <div class="wrap">
     <span class="kicker">Machine learning &amp; data engineering</span>
@@ -343,6 +365,17 @@ const M=[
   q:"How did the 2022–23 rate rise change the cost of debt and financial health of US-listed companies?",big:"+2.4 pts",res:"rise in cost of debt for low-debt companies after rates went up (difference-in-differences on SEC 10-K filings, 2019–2025).",
   skills:["Hadoop MapReduce","Spark","Docker (10 containers)","Azure Blob","PostgreSQL"],url:"https://github.com/ihameed11/interest-rate-impact-pipeline"}
 ];
+const F={id:"fmcg-case",tag:"Case study · Excel and Tableau dashboards",title:"FMCG Sales & Promotion Dashboard",
+  q:"Which promotions lift sales, which brands lead each category, and which stores perform best?",
+  pair:[["fmcg-excel","Excel dashboard (PivotCharts and slicers)"],["fmcg-tableau","Tableau Public dashboard"]],
+  findsTitle:"Key findings",
+  finds:[["$27.9M","total sales and 10.29M units over 3 years; 40.3% of sales came while a product was on promotion."],
+         ["+313.5%","Feature + Display is the strongest promotion: 62.6 average units per store-week vs 15.1 with no promotion, largest in Cold Cereal (110.3 vs 25.5)."],
+         ["21.4%","of sales from Private Label, the largest \u201cmanufacturer\u201d; General Mills leads the brands at 17.4%, ahead of Kellogg at 13.8%."],
+         ["23.6","average units per product in Upscale stores vs 19.6 Mainstream and 15.9 Value. Ohio Upscale stores peak at 31.8; Texas is the weakest state."],
+         ["$973K","sold by the top store (2277, Ohio, Upscale)."]],
+  skills:["Excel tables","XLOOKUP","PivotTables","PivotCharts","Slicers","Tableau","Heatmaps","Filters"],
+  links:[["https://public.tableau.com/app/profile/ibrahim.hameed/viz/Book1_17972712955730/Dashboard1","View Tableau dashboard"],["files/FMCG-Sales-Promotion-Excel-Dashboard.pdf","View Excel dashboard (PDF)"]]};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fr=(f,c)=>`<button type="button" class="frame" data-src="img/${f}.jpg" aria-label="Enlarge: ${esc(c)}"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"></button>`;
 const IX=[
@@ -351,6 +384,7 @@ const IX=[
  ["#sales","tab-sales","Tableau","Sales & Inventory","Sales trends by country and what to restock now."],
  ["#campaign","tab-campaign","Tableau","Campaign Performance","Whether marketing spend paid off, by channel and segment."],
  ["#crm","crm","Salesforce","CRM Intelligence","Daily view of pipeline, campaigns and low stock."],
+ ["#fmcg","fmcg-excel","Excel · PivotTables · Tableau","FMCG Sales & Promotion","Which promotions lift grocery sales, which brands lead, which stores perform best."],
  ["#more","gh-uplift","Python · Spark · Deep learning","3 more on GitHub","Uplift modelling, fake review detection, interest-rate pipeline."]
 ];
 document.getElementById('index-host').innerHTML=IX.map(([h,img,k,t,d])=>`<a class="ix" href="${h}"><div class="th"><img src="img/${img}.jpg" alt="" loading="lazy"></div><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`).join('');
@@ -360,17 +394,18 @@ const card=d=>`
     <div><span class="tag">${esc(d.tag)}</span><h3>${esc(d.title)}</h3></div>
     <p class="q">${esc(d.q)}</p>
   </div>
-  <div class="main">${fr(d.img,d.alt)}</div>
+  ${d.pair?`<div class="pair">${d.pair.map(([f,c])=>`<figure>${fr(f,c)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`:`<div class="main">${fr(d.img,d.alt)}</div>`}
   ${d.thumbs?`<div class="thumbs">${d.thumbs.map(([f,c])=>fr(f,c)).join('')}</div>`:''}
   <div class="hint">Click any image to enlarge</div>
   <div class="notes">
-    <div><h4>What it shows</h4><ul class="find">${d.finds.map(([n,t])=>`<li><strong>${esc(n)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div>
-    <div><h4>How it's built</h4><ul class="chips">${d.skills.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><pre><code>${esc(d.code)}</code></pre>
+    <div><h4>${esc(d.findsTitle||'What it shows')}</h4><ul class="find">${d.finds.map(([n,t])=>`<li><strong>${esc(n)}</strong><span>${esc(t)}</span></li>`).join('')}</ul></div>
+    <div><h4>How it's built</h4><ul class="chips">${d.skills.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${d.code?`<pre><code>${esc(d.code)}</code></pre>`:''}
     ${d.links?`<div class="acts">${d.links.map(([u,t],i)=>`<a class="live${i?' ghost':''}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`:''}</div>
   </div>
 </article>`;
 document.getElementById('churn-host').innerHTML=card(C);
 document.getElementById('quill-host').innerHTML=Q.map(card).join('');
+document.getElementById('fmcg-host').innerHTML=card(F);
 document.getElementById('more-host').innerHTML=M.map(m=>`
 <article class="card">
   ${fr(m.img,m.alt)}
