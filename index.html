@@ -77,7 +77,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--teal2);outline-offs
 .col li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:3px;background:var(--teal2)}
 
 .bg{background:var(--sand)}
-.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,32px);margin-top:40px;align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,32px);margin-top:40px;align-items:start}
 .panel{background:var(--card);border-radius:22px;padding:clamp(22px,3vw,36px)}
 .panel h3.h{font-size:15px;letter-spacing:.06em;color:var(--teal2);margin-bottom:26px}
 .item{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
@@ -179,17 +179,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band bg" id="background">
   <div class="wrap">
-    <span class="lab"><b>Education &amp; Experience</b> Background</span>
+    <span class="lab"><b>Experience &amp; Education</b> Background</span>
     <div class="two">
+      <div class="panel">
+        <h3 class="h">EXPERIENCE</h3>
+        <div id="exp-host"></div>
+      </div>
       <div class="panel">
         <h3 class="h">EDUCATION</h3>
         <div class="item"><div class="mono">NCI</div><div><h4>MSc in Data Analytics</h4><div class="org">National College of Ireland, Dublin</div><div class="d">2026 – January 2027 · Thesis submitted</div><p>Machine learning, statistical analysis, big data, business intelligence and data visualisation; GDPR and data protection. Thesis: value-segmented churn prediction with KPI development.</p></div></div>
         <div class="item"><div class="mono">AU</div><div><h4>M.Tech in Computer Science and Technology</h4><div class="org">Andhra University, India</div><div class="d">Sep 2019 – Sep 2021</div><p>CGPA 8.2, First Class with Distinction.</p></div></div>
         <div class="item"><div class="mono">AZ</div><div><h4>BEng in Computer Systems Engineering</h4><div class="org">Al-Azhar University, Gaza, Palestine</div><div class="d">2018</div></div></div>
-      </div>
-      <div class="panel">
-        <h3 class="h">EXPERIENCE</h3>
-        <div id="exp-host"></div>
       </div>
     </div>
     <div class="certs">
